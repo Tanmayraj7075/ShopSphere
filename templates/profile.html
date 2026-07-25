@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Profile - ShopSphere{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <h2>My Profile</h2>
+        <form method="post">
+            <label>Full Name</label>
+            <input type="text" name="full_name" value="{{ user.full_name }}" required>
+
+            <label>Email</label>
+            <input type="email" value="{{ user.email }}" disabled>
+
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ user.phone or '' }}">
+
+            <label>Address</label>
+            <textarea name="address" rows="3">{{ user.address or '' }}</textarea>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

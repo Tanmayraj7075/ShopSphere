@@ -1,0 +1,43 @@
+{% extends "admin_base.html" %}
+{% block title %}Dashboard - ShopSphere Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block admin_content %}
+<div class="stat-cards">
+    <div class="stat-card">
+        <span class="stat-label">Total Users</span>
+        <span class="stat-value">{{ stats.total_users }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Total Products</span>
+        <span class="stat-value">{{ stats.total_products }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Total Orders</span>
+        <span class="stat-value">{{ stats.total_orders }}</span>
+    </div>
+    <div class="stat-card highlight">
+        <span class="stat-label">Total Revenue</span>
+        <span class="stat-value">₹{{ "%.2f"|format(stats.total_revenue) }}</span>
+    </div>
+</div>
+
+<div class="admin-panel">
+    <h2>Recent Orders</h2>
+    <table class="data-table">
+        <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+            {% for o in recent_orders %}
+            <tr>
+                <td>#{{ o.id }}</td>
+                <td>{{ o.full_name }}<br><small>{{ o.email }}</small></td>
+                <td>₹{{ "%.2f"|format(o.total_amount) }}</td>
+                <td><span class="status-badge status-{{ o.status|lower }}">{{ o.status }}</span></td>
+                <td>{{ o.created_at.strftime('%d %b %Y') if o.created_at else '' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No orders yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ShopSphere{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{{ url_for('home') }}" class="logo">Shop<span>Sphere</span></a>
+
+            <form class="nav-search" action="{{ url_for('products') }}" method="get">
+                <input type="text" name="q" placeholder="Search products, brands and more" value="{{ request.args.get('q', '') }}">
+                <button type="submit" aria-label="Search">🔍</button>
+            </form>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('products') }}">Products</a>
+                <div class="nav-dropdown">
+                    <span>Categories ▾</span>
+                    <div class="nav-dropdown-menu">
+                        {% for cat in categories %}
+                        <a href="{{ url_for('products', category=cat.id) }}">{{ cat.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <a href="{{ url_for('cart') }}" class="cart-link">Cart
+                    {% if cart_count and cart_count > 0 %}<span class="badge">{{ cart_count }}</span>{% endif %}
+                </a>
+                {% if session.get('user_id') %}
+                <a href="{{ url_for('orders') }}">Orders</a>
+                <div class="nav-dropdown">
+                    <span>{{ session.get('user_name') }} ▾</span>
+                    <div class="nav-dropdown-menu">
+                        <a href="{{ url_for('profile') }}">My Profile</a>
+                        <a href="{{ url_for('orders') }}">My Orders</a>
+                        <a href="{{ url_for('logout') }}">Logout</a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="btn-nav">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}
+                    <span class="flash-close" onclick="this.parentElement.remove()">&times;</span>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>ShopSphere</h4>
+                <p>Your one-stop shop for everything, inspired by the best online marketplaces.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="{{ url_for('products') }}">All Products</a>
+                <a href="{{ url_for('home') }}">Home</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+                <a href="{{ url_for('orders') if session.get('user_id') else url_for('login') }}">Orders</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="{{ url_for('admin.admin_login') }}">Admin Login</a>
+            </div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 ShopSphere. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

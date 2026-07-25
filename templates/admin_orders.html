@@ -1,0 +1,50 @@
+{% extends "admin_base.html" %}
+{% block title %}Orders - ShopSphere Admin{% endblock %}
+{% block page_title %}Manage Orders{% endblock %}
+{% block admin_content %}
+<div class="admin-panel">
+    <div class="panel-header">
+        <form method="get" class="filter-inline">
+            <select name="status" onchange="this.form.submit()">
+                <option value="">All Statuses</option>
+                {% for s in ['Pending','Processing','Shipped','Delivered','Cancelled'] %}
+                <option value="{{ s }}" {{ 'selected' if status == s else '' }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+    <table class="data-table">
+        <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th><th>Update</th></tr></thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td>#{{ o.id }}</td>
+                <td>{{ o.full_name }}<br><small>{{ o.email }}</small></td>
+                <td>₹{{ "%.2f"|format(o.total_amount) }}</td>
+                <td><span class="status-badge status-{{ o.status|lower }}">{{ o.status }}</span></td>
+                <td>{{ o.created_at.strftime('%d %b %Y') if o.created_at else '' }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('admin.admin_update_order_status', order_id=o.id) }}" class="filter-inline">
+                        <select name="status" onchange="this.form.submit()">
+                            {% for s in ['Pending','Processing','Shipped','Delivered','Cancelled'] %}
+                            <option value="{{ s }}" {{ 'selected' if o.status == s else '' }}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">No orders found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if pages > 1 %}
+    <div class="pagination">
+        {% for pg in range(1, pages + 1) %}
+        <a href="{{ url_for('admin.admin_orders', page=pg, status=status) }}" class="{{ 'active' if pg == page else '' }}">{{ pg }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

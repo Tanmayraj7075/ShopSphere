@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} - ShopSphere{% endblock %}
+{% block content %}
+<section class="section">
+    <h2 class="section-title">Order #{{ order.id }}</h2>
+
+    <div class="order-tracker">
+        {% set steps = ['Pending', 'Processing', 'Shipped', 'Delivered'] %}
+        {% set current_index = steps.index(order.status) if order.status in steps else -1 %}
+        {% for step in steps %}
+        <div class="tracker-step {{ 'done' if loop.index0 <= current_index else '' }} {{ 'cancelled' if order.status == 'Cancelled' else '' }}">
+            <div class="tracker-dot"></div>
+            <span>{{ step }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% if order.status == 'Cancelled' %}<p class="status-badge status-cancelled">Order Cancelled</p>{% endif %}
+
+    <div class="order-detail-grid">
+        <table class="data-table">
+            <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product_name }}</td>
+                    <td>₹{{ "%.2f"|format(item.price) }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="cart-summary">
+            <h3>Shipping Address</h3>
+            <p>{{ order.shipping_address }}</p>
+            <div class="summary-row total"><span>Total</span><span>₹{{ "%.2f"|format(order.total_amount) }}</span></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

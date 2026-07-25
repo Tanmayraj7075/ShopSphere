@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Products - ShopSphere{% endblock %}
+{% block content %}
+<section class="section products-page">
+    <aside class="filters">
+        <h3>Categories</h3>
+        <a href="{{ url_for('products', q=search) }}" class="{{ 'active' if not category_id else '' }}">All</a>
+        {% for cat in categories %}
+        <a href="{{ url_for('products', category=cat.id, q=search) }}" class="{{ 'active' if category_id == cat.id else '' }}">{{ cat.name }}</a>
+        {% endfor %}
+    </aside>
+
+    <div class="products-main">
+        <h2 class="section-title">{{ 'Search results for "' + search + '"' if search else 'All Products' }}</h2>
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-card">
+                <a href="{{ url_for('product_detail', product_id=p.id) }}">
+                    <div class="product-img">
+                        <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}"
+                             onerror="this.src='{{ url_for('static', filename='uploads/default.jpg') }}'">
+                    </div>
+                    <h3>{{ p.name }}</h3>
+                </a>
+                <div class="rating">★ {{ p.rating }}</div>
+                <div class="price">₹{{ "%.2f"|format(p.price) }}</div>
+                <div class="stock {{ 'low' if p.stock < 5 else '' }}">
+                    {{ 'In Stock' if p.stock > 0 else 'Out of Stock' }}
+                </div>
+                <form action="{{ url_for('cart_add', product_id=p.id) }}" method="post">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-secondary" {{ 'disabled' if p.stock == 0 else '' }}>Add to Cart</button>
+                </form>
+            </div>
+            {% else %}
+            <p>No products found.</p>
+            {% endfor %}
+        </div>
+
+        {% if pages > 1 %}
+        <div class="pagination">
+            {% for pg in range(1, pages + 1) %}
+            <a href="{{ url_for('products', page=pg, category=category_id, q=search) }}"
+               class="{{ 'active' if pg == page else '' }}">{{ pg }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

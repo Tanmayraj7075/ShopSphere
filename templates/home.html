@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}ShopSphere - Shop Everything You Love{% endblock %}
+{% block content %}
+<section class="hero">
+    <img src="{{ url_for('static', filename='images/banner.jpg') }}"
+         alt="ShopSphere Banner"
+         class="hero-banner">
+
+    <div class="hero-inner">
+        <h1>Big Savings, Bigger Style.</h1>
+        <p>Discover millions of products at unbeatable prices — delivered fast, always genuine.</p>
+        <a href="{{ url_for('products') }}" class="btn btn-primary">Shop Now</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+        {% for cat in categories[:12] %}
+        <a href="{{ url_for('products', category=cat.id) }}" class="category-card">
+            <div class="category-icon">
+                <img src="{{ url_for('static', filename='images/categories/' + cat.slug + '.jpg') }}"
+                    alt="{{ cat.name }}"
+                    onerror="this.src='{{ url_for('static', filename='images/categories/default.jpg') }}'">
+            </div>
+            <span>{{ cat.name }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="product-grid">
+        {% for p in featured %}
+        <div class="product-card">
+            <a href="{{ url_for('product_detail', product_id=p.id) }}">
+                <div class="product-img">
+                    <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}"
+                         onerror="this.src='{{ url_for('static', filename='uploads/default.jpg') }}'">
+                </div>
+                <h3>{{ p.name }}</h3>
+            </a>
+            <div class="rating">★ {{ p.rating }}</div>
+            <div class="price">₹{{ "%.2f"|format(p.price) }}</div>
+            <form action="{{ url_for('cart_add', product_id=p.id) }}" method="post">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn btn-secondary">Add to Cart</button>
+            </form>
+        </div>
+        {% else %}
+        <p>No featured products yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login - ShopSphere{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <h2>Login to ShopSphere</h2>
+        <form method="post">
+            <label>Email</label>
+            <input type="email" name="email" required autofocus>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <label class="checkbox-row"><input type="checkbox" name="remember"> Remember me</label>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+        <p class="auth-alt">New to ShopSphere? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

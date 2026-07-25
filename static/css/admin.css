@@ -1,0 +1,74 @@
+/* ==========================================================
+   ShopSphere — admin.css
+   Sidebar layout for the admin dashboard.
+   ========================================================== */
+
+.admin-login-body {
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.admin-auth-card { margin: 0 20px; }
+
+.admin-body { margin: 0; background: var(--bg); }
+.admin-layout { display: flex; min-height: 100vh; }
+
+.admin-sidebar {
+    width: 240px;
+    background: var(--navy);
+    color: #fff;
+    flex-shrink: 0;
+    padding: 20px 0;
+}
+.admin-logo { padding: 0 20px 20px; font-size: 1.3rem; font-weight: 800; border-bottom: 1px solid #374151; }
+.admin-logo span { color: var(--amber); }
+.admin-logo small { display: block; font-size: 0.7rem; color: #9ca3af; font-weight: 400; }
+.admin-sidebar nav { display: flex; flex-direction: column; margin-top: 10px; }
+.admin-sidebar nav a { color: #d1d5db; padding: 12px 20px; font-size: 0.9rem; }
+.admin-sidebar nav a:hover, .admin-sidebar nav a.active { background: var(--navy-light); color: #fff; border-left: 3px solid var(--amber); }
+
+.admin-main { flex: 1; padding: 24px 32px; overflow-x: auto; }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.admin-topbar h1 { margin: 0; font-size: 1.5rem; }
+.admin-topbar span { color: var(--text-muted); font-size: 0.9rem; }
+
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.stat-card.highlight { background: var(--navy); color: #fff; }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); }
+.stat-card.highlight .stat-label { color: #d1d5db; }
+.stat-value { font-size: 1.8rem; font-weight: 800; }
+
+.admin-panel { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 24px; }
+.admin-panel h2 { margin-top: 0; font-size: 1.1rem; }
+.panel-header { margin-bottom: 12px; }
+
+.admin-form-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: center; }
+.admin-form-grid textarea { grid-column: span 2; resize: vertical; }
+.admin-form-inline { display: flex; gap: 10px; }
+.admin-form-inline input { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 4px; }
+.filter-inline select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; }
+
+.actions { display: flex; gap: 8px; }
+.edit-row { display: none; background: var(--bg); }
+.edit-row.show { display: table-row; }
+
+@media (max-width: 992px) {
+    .admin-layout { flex-direction: column; }
+    .admin-sidebar { width: 100%; }
+    .admin-sidebar nav { flex-direction: row; flex-wrap: wrap; }
+    .stat-cards { grid-template-columns: 1fr 1fr; }
+    .admin-form-grid { grid-template-columns: 1fr 1fr; }
+    .admin-form-grid textarea { grid-column: span 2; }
+}

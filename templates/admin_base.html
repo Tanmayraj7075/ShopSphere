@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin - ShopSphere{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">Shop<span>Sphere</span> <small>Admin</small></div>
+            <nav>
+                <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint == 'admin.dashboard' else '' }}">📊 Dashboard</a>
+                <a href="{{ url_for('admin.admin_products') }}" class="{{ 'active' if request.endpoint == 'admin.admin_products' else '' }}">📦 Products</a>
+                <a href="{{ url_for('admin.admin_orders') }}" class="{{ 'active' if request.endpoint == 'admin.admin_orders' else '' }}">🧾 Orders</a>
+                <a href="{{ url_for('admin.admin_users') }}" class="{{ 'active' if request.endpoint == 'admin.admin_users' else '' }}">👤 Users</a>
+                <a href="{{ url_for('home') }}">🏠 View Store</a>
+                <a href="{{ url_for('admin.admin_logout') }}">🚪 Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                <span>Welcome, {{ session.get('admin_name') }}</span>
+            </div>
+            <div class="flash-container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}
+                        <span class="flash-close" onclick="this.parentElement.remove()">&times;</span>
+                    </div>
+                    {% endfor %}
+                {% endwith %}
+            </div>
+            {% block admin_content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

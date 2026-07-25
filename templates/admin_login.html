@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - ShopSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-login-body">
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}
+                <span class="flash-close" onclick="this.parentElement.remove()">&times;</span>
+            </div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+    <div class="auth-card admin-auth-card">
+        <h2>ShopSphere Admin</h2>
+        <form method="post">
+            <label>Email</label>
+            <input type="email" name="email" required autofocus>
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+    </div>
+</body>
+</html>
