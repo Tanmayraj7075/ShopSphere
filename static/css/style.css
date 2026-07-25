@@ -294,29 +294,155 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 20px 40px; min-height: 60vh
 }
 .pagination a.active { background: var(--navy); color: #fff; }
 
-/* ---------------- Auth forms ---------------- */
-.auth-section { display: flex; justify-content: center; padding: 40px 0; }
-.auth-card {
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 32px;
-    width: 100%;
-    max-width: 420px;
+
+/* ==========================================================
+   AUTH (Login & Registration)
+   ========================================================== */
+
+.auth-section{
+    width:100vw;
+
+    margin-left:calc(50% - 50vw);
+
+    min-height:calc(100vh - 80px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+        url("../images/admin/admin-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    padding:40px 20px;
 }
-.auth-card h2 { margin-top: 0; text-align: center; }
-.auth-card label { display: block; margin: 14px 0 6px; font-size: 0.85rem; font-weight: 600; }
-.auth-card input, .auth-card textarea, .admin-form-grid input, .admin-form-grid select, .admin-form-grid textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    font-size: 0.95rem;
+
+.auth-card{
+    width:100%;
+    max-width:420px;
+    padding:35px;
+
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:18px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
 }
-.checkbox-row { display: flex; align-items: center; gap: 8px; font-weight: 400 !important; }
-.checkbox-row input { width: auto; }
-.auth-alt { text-align: center; margin-top: 16px; font-size: 0.9rem; }
-.auth-alt a { color: var(--accent); font-weight: 600; }
+
+.auth-card h2{
+    text-align:center;
+    margin:0 0 25px;
+    color:#fff;
+    font-size:1.8rem;
+}
+
+.auth-card label{
+    display:block;
+    margin:14px 0 6px;
+    color:#fff;
+    font-size:.9rem;
+    font-weight:600;
+}
+
+.auth-card input,
+.auth-card textarea{
+    width:100%;
+    padding:12px 14px;
+
+    background:rgba(255,255,255,.15);
+    color:#fff;
+
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:8px;
+
+    font-size:.95rem;
+}
+
+.auth-card input::placeholder,
+.auth-card textarea::placeholder{
+    color:rgba(255,255,255,.75);
+}
+
+.auth-card input:focus,
+.auth-card textarea:focus{
+    outline:none;
+    border-color:#febd69;
+    background:rgba(255,255,255,.22);
+}
+
+.checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:16px 0;
+    color:#fff;
+    font-size:.9rem;
+}
+
+.checkbox-row input{
+    width:auto;
+    accent-color:#febd69;
+}
+
+.auth-card .btn-primary{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+
+    background:#febd69;
+    color:#131921;
+
+    border:none;
+    border-radius:8px;
+
+    font-size:1rem;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.auth-card .btn-primary:hover{
+    background:#f3a847;
+    transform:translateY(-2px);
+}
+
+.auth-alt{
+    margin-top:20px;
+    text-align:center;
+    color:#fff;
+    font-size:.9rem;
+}
+
+.auth-alt a{
+    color:#febd69;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.auth-alt a:hover{
+    text-decoration:underline;
+}
+
+/* Chrome Autofill Fix */
+
+.auth-card input:-webkit-autofill,
+.auth-card input:-webkit-autofill:hover,
+.auth-card input:-webkit-autofill:focus{
+    -webkit-text-fill-color:#fff;
+    -webkit-box-shadow:0 0 0px 1000px rgba(255,255,255,.15) inset;
+    transition:background-color 5000s ease-in-out 0s;
+}
+
+
+
 
 /* ---------------- Product detail ---------------- */
 .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -427,3 +553,4 @@ main { max-width: 1280px; margin: 0 auto; padding: 0 20px 40px; min-height: 60vh
     .footer-inner { grid-template-columns: 1fr; }
     .stat-cards { grid-template-columns: 1fr 1fr; }
 }
+
