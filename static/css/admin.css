@@ -20,7 +20,7 @@
     min-height: 100vh;
 
     /* Background Image */
-    background: url("../images/admin/admin-bg.jpg") no-repeat center center;
+    background: url("../images/admin-bg.jpg") no-repeat center center;
     background-size: cover;
 
     /* Center Login Box */
